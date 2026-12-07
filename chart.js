@@ -58,11 +58,14 @@ function drawChart(canvas, points, marks) {
 
   // marks above the line; a later mark moves up a row, never overlaps
   (marks || []).forEach((m, i) => {
-    const mx = x(Math.min(m.i, points.length - 1));
-    const my = y(vals[Math.min(m.i, points.length - 1)]) - 14 - (i % 2) * 16;
-    ctx.fillStyle = m.color || "#64d2ff";
     ctx.font = "600 11px -apple-system, sans-serif";
     ctx.textAlign = "center";
+    const tw = ctx.measureText(m.label).width;
+    let mx = x(Math.min(m.i, points.length - 1));
+    mx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, mx));
+    let my = y(vals[Math.min(m.i, points.length - 1)]) - 14 - (i % 2) * 16;
+    if (my < 12) my = 12; // never clip off the top of the canvas
+    ctx.fillStyle = m.color || "#64d2ff";
     ctx.fillText(m.label, mx, my);
   });
 }

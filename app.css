@@ -82,6 +82,7 @@ body {
 /* chart */
 .chart-block { padding: 10px 0; }
 #chart { width: 100%; display: block; }
+#coinChart { width: 100%; display: block; }
 .range-switch { display: flex; gap: 4px; margin-top: 8px; }
 .range-btn { flex: 1; min-height: 32px; border: none; border-radius: 8px;
   background: transparent; color: var(--secondary); font-size: 13px; font-weight: 600; }
@@ -172,3 +173,110 @@ body {
 .hint { color: var(--tertiary); font-size: 12px; margin-top: 6px; }
 .settings-list { font-size: 13px; color: var(--secondary); }
 .settings-list .row span:first-child { font-family: ui-monospace, monospace; }
+
+/* ---- STEP 10 additions ---- */
+.link-like { display: block; text-align: center; text-decoration: none;
+  line-height: 44px; }
+.link-like.disabled-link { color: var(--tertiary); pointer-events: none; }
+.sell-btn { background: var(--red) !important; color: #fff !important; }
+.back-btn { border: none; background: transparent; color: var(--blue);
+  font-size: 15px; min-height: 44px; padding: 0; }
+.coin-sub { color: var(--secondary); font-size: 14px; margin-top: 2px; }
+.coin-price { font-family: -apple-system, "SF Pro Display", sans-serif;
+  font-size: 44px; font-weight: 700; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; margin-top: 8px; }
+.coin-change { font-size: 14px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.coin-stats .row span:first-child { color: var(--secondary); }
+
+/* search overlay + sell sheet */
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,0.92);
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto; }
+.search-box { display: flex; gap: 8px; align-items: center; }
+.search-box input, #liveTypeInput { flex: 1; min-height: 44px; border: none;
+  border-radius: 12px; background: var(--card2); color: var(--text);
+  font-size: 16px; padding: 0 12px; }
+#liveTypeInput { width: 100%; margin: 8px 0; }
+#searchResults { margin-top: 12px; }
+.sheet { background: var(--card); border-radius: 22px; padding: 16px;
+  margin-top: 40vh; }
+.sheet h2 { font-size: 20px; margin-bottom: 12px; }
+.pct-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.pct-btn { flex: 1; min-height: 44px; border: none; border-radius: 12px;
+  background: var(--card2); color: var(--text); font-size: 15px; font-weight: 600; }
+.pct-btn.active { background: var(--blue); color: #fff; }
+
+/* live frame image (double buffered swap) */
+.live-frame-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.checks { color: var(--tertiary); font-size: 12px; }
+
+/* bot cards: score ring, layer strips, pills, killed state */
+.bot-mini.killed, .bot-full.killed { opacity: 0.55; }
+.bot-killed { color: var(--red); font-size: 12px; margin-top: 6px;
+  text-decoration: line-through; }
+.analyst-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.score-ring { width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums;
+  border: 2px solid var(--tertiary); color: var(--tertiary); }
+.score-ring.pass { border-color: var(--green); color: var(--green); }
+.score-ring.fail { border-color: var(--red); color: var(--red); }
+.layer-strips { display: flex; gap: 3px; flex: 1; }
+.layer-strip { flex: 1; height: 6px; border-radius: 3px; background: var(--card2); }
+.layer-strip.green { background: var(--green); }
+.layer-strip.red { background: var(--red); }
+.layer-strip.grey { background: var(--tertiary); }
+.bot-pills { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.bot-actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.switch-row { display: flex; align-items: center; gap: 8px; font-size: 13px;
+  color: var(--secondary); }
+.switch-row input { display: none; }
+.switch-ui { width: 44px; height: 26px; border-radius: 999px; background: var(--card2);
+  position: relative; flex: none; }
+.switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  transition: left 0.2s ease-out; }
+.switch-row input:checked + .switch-ui { background: var(--green); }
+.switch-row input:checked + .switch-ui::after { left: 21px; }
+.switch-row input:disabled + .switch-ui { opacity: 0.4; }
+.bot-decisions { margin-top: 10px; }
+.decision-row { display: flex; gap: 8px; font-size: 13px; padding: 4px 0;
+  border-bottom: 1px solid var(--sep); }
+.decision-row:last-child { border-bottom: none; }
+.decision-mint { font-family: ui-monospace, monospace; }
+.decision-reason { color: var(--secondary); flex: 1; }
+.decision-time { color: var(--tertiary); font-variant-numeric: tabular-nums; }
+
+/* audit screen */
+.audit-layers { display: flex; flex-direction: column; gap: 4px; }
+.audit-layer { display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  border-bottom: 1px solid var(--sep); }
+.audit-layer:last-child { border-bottom: none; }
+.audit-disc { width: 28px; height: 28px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; background: var(--card2); color: var(--tertiary); }
+.audit-disc.green { background: rgba(0,211,90,0.2); color: var(--green); }
+.audit-disc.red { background: rgba(255,69,58,0.2); color: var(--red); }
+.audit-name { flex: 1; font-weight: 600; }
+.audit-value { color: var(--secondary); font-size: 13px; text-align: right; }
+.audit-social { margin-top: 12px; color: var(--secondary); font-size: 13px; }
+
+/* settings sliders */
+.settings-group { margin-bottom: 8px; }
+.setting-row { padding: 8px 0; border-bottom: 1px solid var(--sep); }
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-family: ui-monospace, monospace; font-size: 13px;
+  color: var(--secondary); margin-bottom: 6px; }
+.setting-controls { display: flex; gap: 10px; align-items: center; }
+.setting-controls input[type="range"] { flex: 1; accent-color: var(--green);
+  min-height: 44px; }
+.setting-number { width: 84px; min-height: 44px; border: none; border-radius: 8px;
+  background: var(--card2); color: var(--text); font-size: 14px; padding: 0 8px;
+  font-variant-numeric: tabular-nums; text-align: right; }
+.setting-controls input:disabled { opacity: 0.5; }
+.setting-note { color: var(--tertiary); font-size: 12px; margin-top: 4px; min-height: 0; }
+.setting-note:not(:empty) { min-height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

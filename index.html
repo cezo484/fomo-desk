@@ -29,6 +29,16 @@
   </header>
   <div id="errorRow" class="hidden">Desk offline · retrying in <span id="retryN">5</span>s · last update <span id="lastUpdate">—</span></div>
 
+  <!-- ============ SEARCH ============ -->
+  <div id="searchOverlay" class="overlay hidden" role="dialog" aria-label="Search">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Coin adı, sembol ya da mint" autocomplete="off">
+      <button id="searchClose" class="icon-btn" aria-label="Close search">✕</button>
+    </div>
+    <div id="searchResults" class="activity-list"></div>
+    <p class="hint">Yalnızca bu geceki coinler aranır (açık pozisyonlar + Activity). Henüz işlem yoksa sonuç çıkmaz.</p>
+  </div>
+
   <!-- ============ HOME ============ -->
   <main id="screen-home" class="screen active">
     <section class="balance-block">
@@ -106,6 +116,55 @@
     </section>
   </main>
 
+  <!-- ============ COIN ============ -->
+  <main id="screen-coin" class="screen">
+    <button class="back-btn" data-back="activity">‹ Activity</button>
+    <h1 class="page-title" id="coinName">—</h1>
+    <div class="coin-sub"><span id="coinMeta">—</span> <span id="coinShield" class="pill open hidden">8/8</span></div>
+    <div class="coin-price" id="coinPrice">—</div>
+    <div class="coin-change" id="coinChange">—</div>
+    <section class="card">
+      <canvas id="coinChart" height="120"></canvas>
+      <p class="hint">1 dakikalık mumlar (db.prices). Turuncu kesikli çizgi çıkış seviyesidir.</p>
+    </section>
+    <section class="card coin-stats">
+      <div class="row"><span>Market cap</span><span class="value" id="coinMcap">—</span></div>
+      <div class="row"><span>Liquidity</span><span class="value" id="coinLiq">—</span></div>
+      <div class="row"><span>Holders</span><span class="value" id="coinHolders">—</span></div>
+      <div class="row"><span>Your position</span><span class="value" id="coinPosition">—</span></div>
+    </section>
+    <a id="coinFomoBtn" class="wide-btn link-like hidden" target="_blank" rel="noopener">Open on FOMO</a>
+    <button id="coinSellBtn" class="wide-btn sell-btn hidden">Sell now</button>
+    <p class="hint" id="coinNote"></p>
+  </main>
+
+  <!-- ============ AUDIT ============ -->
+  <main id="screen-audit" class="screen">
+    <button class="back-btn" data-back="activity">‹ Activity</button>
+    <h1 class="page-title" id="auditName">—</h1>
+    <p class="hint" id="auditMeta">8 katman, sırayla okunur. Kırmızı katmanda durulur, gerisi gri kalır.</p>
+    <section class="card">
+      <div id="auditLayers" class="audit-layers"></div>
+      <div id="auditSocial" class="audit-social"></div>
+    </section>
+    <a id="auditFomoBtn" class="wide-btn link-like hidden" target="_blank" rel="noopener">Open on FOMO</a>
+  </main>
+
+  <!-- ============ SELL SHEET ============ -->
+  <div id="sellSheet" class="overlay hidden" role="dialog" aria-label="Sell">
+    <div class="sheet">
+      <h2 id="sellTitle">Sell</h2>
+      <div class="pct-row">
+        <button class="pct-btn" data-pct="25">25%</button>
+        <button class="pct-btn" data-pct="50">50%</button>
+        <button class="pct-btn active" data-pct="100">100%</button>
+      </div>
+      <button id="sellConfirm" class="wide-btn sell-btn">Confirm sell</button>
+      <button id="sellCancel" class="wide-btn">Cancel</button>
+      <p class="hint" id="sellMsg"></p>
+    </div>
+  </div>
+
   <!-- ============ ACCOUNT ============ -->
   <main id="screen-account" class="screen">
     <h1 class="page-title">Account</h1>
@@ -116,20 +175,30 @@
       <div class="row"><span>Night start</span><span class="value">22:00</span></div>
       <div class="row"><span>Lock time</span><span class="value">06:30</span></div>
     </section>
+    <section class="card" id="modeCard">
+      <button id="liveSwitchBtn" class="wide-btn">Switch to LIVE</button>
+      <div id="liveConfirm" class="hidden">
+        <p class="hint">LIVE'a geçmek için aşağıya LIVE yazın. En az 1 tam PAPER gecesi + STEP 15 gerekir.</p>
+        <input id="liveTypeInput" type="text" placeholder="LIVE yazın" autocomplete="off">
+        <button id="liveConfirmBtn" class="wide-btn sell-btn">Confirm LIVE</button>
+        <p class="hint" id="liveMsg"></p>
+      </div>
+      <p class="hint" id="modeHint">Plan B: mod değişimi Telegram üzerinden yapılır (STEP 11).</p>
+    </section>
     <section class="card">
-      <button class="wide-btn" disabled title="STEP 7 (links.py)">Your FOMO profile</button>
-      <button class="wide-btn" disabled title="STEP 7 (links.py)">Invite a friend</button>
-      <p class="hint">FOMO buttons land with links.py (STEP 7) — no FOMO URL is
-      built anywhere else.</p>
+      <a id="profileBtn" class="wide-btn link-like" target="_blank" rel="noopener">Your FOMO profile</a>
+      <button id="inviteBtn" class="wide-btn">Invite a friend</button>
+      <p class="hint" id="inviteMsg"></p>
     </section>
     <section class="card">
       <div class="row"><span>Pushes</span><span class="value">Telegram only (Plan B)</span></div>
+      <div class="row"><span>Copy picks</span><span class="value">off</span></div>
       <button class="wide-btn" disabled title="STEP 11">Send test push</button>
+      <p class="hint">Web push, uygulama ana ekrana eklenip bildirim izni verilince açılır (STEP 11).</p>
     </section>
     <section class="card">
       <h3>Settings (STEP 12)</h3>
-      <p class="hint">Sliders + exact numbers land with /api/settings (STEP 8).
-      Values below are the prompt defaults; user overrides are marked.</p>
+      <p class="hint" id="settingsHint">Kaydırıcı + tam sayı. Plan B'de değişiklik Telegram üzerinden yapılır (STEP 11).</p>
       <div id="settingsList" class="settings-list"></div>
     </section>
   </main>
