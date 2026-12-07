@@ -96,6 +96,7 @@ function renderState(s) {
   renderPositions(s.positions || []);
   renderActivity(s.activity_rows || [], "preview");
   renderActivity(s.activity_rows || [], "full");
+  renderTradesBox(s);
   drawChart($("chart"), (s.chart_points || []), (s.chart_marks || []));
 
   $("lastUpdate").textContent = s.updated_at || "—";
@@ -147,6 +148,19 @@ function renderActivity(rows, where) {
   });
 }
 
+/* Trades box (Activity tab, top): one prominent box for open positions
+   + recent trades. Empty state is honest Turkish text — never a fake
+   trade. Updates live on every state poll. */
+function renderTradesBox(s) {
+  const hasPositions = (s.positions || []).length > 0;
+  const hasTrades = (s.activity_rows || []).length > 0;
+  const hasAny = hasPositions || hasTrades;
+  $("tradesEmpty").classList.toggle("hidden", hasAny);
+  $("tradesContent").classList.toggle("hidden", !hasAny);
+  const n = (s.positions || []).length + (s.activity_rows || []).length;
+  $("tradesCount").textContent = n + " işlem";
+}
+
 function renderSettings() {
   // STEP 12 values, read-only until /api/settings lands (STEP 8).
   const rows = [
@@ -172,13 +186,28 @@ function renderSettings() {
    published files d/<DATA_PATH>/state.json (fragment never leaves the
    browser). No fragment -> local process /api/state (Plan A / local dev).
    The DATA_PATH value is never written into any file; it comes from the
-   URL the owner opens. */
+   URL the owner opens.
+   STEP 8: /api/* needs APP_TOKEN (else 401). The token arrives once as
+   {URL}#t={APP_TOKEN}, is kept in localStorage, and is sent as an
+   Authorization: Bearer header on every /api/* fetch. It is never
+   logged and never put in a URL query. */
 const DATA_PATH = (location.hash.match(/d=([0-9a-f]{64})/) || [])[1] || null;
+const _fragToken = (location.hash.match(/t=([0-9a-f]{64})/) || [])[1] || null;
+if (_fragToken) localStorage.setItem("desk_app_token", _fragToken);
+const APP_TOKEN = localStorage.getItem("desk_app_token") || null;
+// Deep link to a tab: {URL}#screen=activity (also works with #d= / #t=).
+const _fragScreen = (location.hash.match(/screen=(home|bots|activity|account)/) || [])[1] || null;
+if (_fragScreen) showScreen(_fragScreen);
+const apiHeaders = APP_TOKEN
+  ? { Authorization: "Bearer " + APP_TOKEN } : {};
 
 async function fetchState() {
   try {
     const url = DATA_PATH ? `d/${DATA_PATH}/state.json` : "/api/state";
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, {
+      cache: "no-store",
+      headers: DATA_PATH ? {} : apiHeaders,
+    });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const s = await res.json();
     // normalize skeleton shape for the renderers

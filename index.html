@@ -87,10 +87,23 @@
   <!-- ============ ACTIVITY ============ -->
   <main id="screen-activity" class="screen">
     <h1 class="page-title">Activity</h1>
-    <h2 class="sub-title">Open positions</h2>
-    <div id="positionsList" class="activity-list"></div>
-    <h2 class="sub-title">Trades tonight</h2>
-    <div id="activityFull" class="activity-list"></div>
+    <!-- Trades box (user request 2026-12-07): the trades the user wants to
+         see from the bottom panel. Prominent box at the top of the
+         Activity tab: open positions + recent trades, live from state.
+         No trades yet -> honest empty state, never a fake trade. -->
+    <section class="card trades-box" id="tradesBox">
+      <div class="trades-box-head">
+        <h2>İşlemler</h2>
+        <span id="tradesCount" class="trades-count">0 işlem</span>
+      </div>
+      <div id="tradesEmpty" class="trades-empty">Henüz işlem yok — ilk işlem başlayınca burada görünür.</div>
+      <div id="tradesContent" class="hidden">
+        <h3 class="sub-title">Açık pozisyonlar</h3>
+        <div id="positionsList" class="activity-list"></div>
+        <h3 class="sub-title">Son işlemler</h3>
+        <div id="activityFull" class="activity-list"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ ACCOUNT ============ -->

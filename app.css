@@ -147,6 +147,19 @@ body {
 .empty-state { color: var(--tertiary); text-align: center; padding: 24px 0;
   font-size: 14px; }
 
+/* Trades box (Activity tab, top) — the box the user asked for to see
+   trades from the bottom panel. Prominent: full-width card with a
+   visible separator border and a header row with the live count. */
+.trades-box { border: 1px solid var(--sep); }
+.trades-box-head { display: flex; align-items: baseline;
+  justify-content: space-between; }
+.trades-box-head h2 { font-size: 20px; font-weight: 700; }
+.trades-count { color: var(--secondary); font-size: 13px;
+  font-variant-numeric: tabular-nums; }
+.trades-empty { color: var(--secondary); text-align: center;
+  padding: 28px 8px; font-size: 14px; line-height: 1.5; }
+.trades-box .sub-title { padding-top: 10px; }
+
 /* account */
 .row { display: flex; justify-content: space-between; padding: 8px 0;
   border-bottom: 1px solid var(--sep); }
