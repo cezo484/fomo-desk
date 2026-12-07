@@ -1,0 +1,161 @@
+/* app.css — Grok Bot iPhone app (STEP 10 palette, black iOS look).
+   bg #000, text #fff, secondary rgba(235,235,245,0.6),
+   tertiary rgba(235,235,245,0.3), separators rgba(84,84,88,0.55),
+   cards #1c1c1e / #2c2c2e, green #00d35a, red #ff453a, orange #ff9f0a,
+   cyan #64d2ff, blue #0a84ff, yellow #ffd60a, pink #ff6b9a, purple #bf5af2.
+   No neon, no glow, no double borders, no all-caps eyebrows, no gradients
+   on cards. SF Pro Display for big numbers, SF Pro Text for the rest,
+   SF Mono for threshold pills. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #000; --text: #fff;
+  --secondary: rgba(235,235,245,0.6);
+  --tertiary: rgba(235,235,245,0.3);
+  --sep: rgba(84,84,88,0.55);
+  --card: #1c1c1e; --card2: #2c2c2e;
+  --green: #00d35a; --red: #ff453a; --orange: #ff9f0a;
+  --cyan: #64d2ff; --blue: #0a84ff; --yellow: #ffd60a;
+  --pink: #ff6b9a; --purple: #bf5af2;
+}
+html, body { background: var(--bg); color: var(--text); }
+body {
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 15px; line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+#app { max-width: 430px; margin: 0 auto; padding: 0 16px;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.hidden { display: none !important; }
+.spacer { flex: 1; }
+
+/* navbar */
+#navbar { display: flex; align-items: center; gap: 12px;
+  padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 8px; }
+#appTitle { font-size: 17px; font-weight: 600; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: var(--card2); color: var(--text); font-weight: 700; font-size: 13px; }
+.icon-btn { position: relative; width: 44px; height: 44px; border: none;
+  background: transparent; color: var(--text); display: flex;
+  align-items: center; justify-content: center; }
+.dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--red); }
+#errorRow { background: var(--red); color: #fff; border-radius: 10px;
+  padding: 8px 12px; font-size: 13px; margin-bottom: 8px; }
+
+/* screens + tab bar */
+.screen { display: none; }
+.screen.active { display: block; }
+.page-title { font-size: 28px; font-weight: 700; padding: 8px 0 12px; }
+.sub-title { font-size: 17px; font-weight: 600; padding: 14px 0 8px; }
+#tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(28,28,30,0.82);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--sep); }
+/* Icon-only row (user request 2026-12-07, reference screenshot):
+   4 icons side by side, white on dark, no text labels. Active icon
+   solid white, inactive icons dim grey. Labels stay in the DOM for
+   screen readers (aria-label on the button) but are not shown. */
+#tabbar .tab { flex: 1; max-width: 110px; min-height: 60px; border: none;
+  background: transparent; color: rgba(235,235,245,0.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; }
+#tabbar .tab svg { width: 28px; height: 28px; }
+#tabbar .tab span { display: none; }
+#tabbar .tab.active { color: #fff; }
+#tabbar .tab.active svg { stroke-width: 2.5; }
+
+/* balance */
+.balance-block { padding: 12px 0 4px; }
+.balance-row { display: flex; align-items: baseline; gap: 10px; }
+.balance { font-family: -apple-system, "SF Pro Display", sans-serif;
+  font-size: 66px; font-weight: 700; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; line-height: 1; }
+.paper-badge { background: var(--orange); color: #000; font-weight: 700;
+  font-size: 12px; padding: 3px 8px; border-radius: 999px; }
+.balance-sub { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.today-pct { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+.multiplier-pill { background: var(--green); color: #000; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+
+/* chart */
+.chart-block { padding: 10px 0; }
+#chart { width: 100%; display: block; }
+.range-switch { display: flex; gap: 4px; margin-top: 8px; }
+.range-btn { flex: 1; min-height: 32px; border: none; border-radius: 8px;
+  background: transparent; color: var(--secondary); font-size: 13px; font-weight: 600; }
+.range-btn.active { background: var(--card2); color: var(--text); }
+
+/* cards */
+.card { background: var(--card); border-radius: 22px; padding: 14px 16px;
+  margin: 10px 0; }
+.live-screen-head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; }
+.live-dot.red { background: var(--red); }
+.live-dot.grey { background: var(--tertiary); }
+#laneHolder { color: var(--secondary); }
+.live-frame { margin-top: 10px; aspect-ratio: 16/9; border-radius: 14px;
+  background: #000; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; }
+.live-frame-empty { color: var(--tertiary); font-size: 13px; }
+.last-order { margin-top: 10px; font-size: 13px; color: var(--secondary); }
+
+/* sections */
+.section { margin-top: 18px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; }
+.section-head h2 { font-size: 20px; font-weight: 700; }
+.link-btn { border: none; background: transparent; color: var(--blue);
+  font-size: 15px; min-height: 44px; }
+
+/* bot carousel + cards */
+.bot-carousel { display: flex; gap: 10px; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding: 8px 0; }
+.bot-mini { flex: 0 0 150px; scroll-snap-align: start; background: var(--card);
+  border-radius: 16px; padding: 12px; }
+.bot-mini .bot-name { font-weight: 700; font-size: 14px; }
+.bot-mini .bot-count { color: var(--secondary); font-size: 13px; margin-top: 4px; }
+.bot-mini .bot-status { font-size: 12px; margin-top: 6px; color: var(--tertiary); }
+.bot-full { background: var(--card); border-radius: 22px; padding: 14px 16px; margin: 10px 0; }
+.bot-full .bot-head { display: flex; align-items: center; gap: 8px; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tertiary); }
+.status-dot.running { background: var(--green); }
+.bot-full .bot-meta { color: var(--secondary); font-size: 13px; margin-top: 6px; }
+.bot-full .decisions { color: var(--tertiary); font-size: 13px; margin-top: 8px; }
+
+/* activity: trade cards (user requirement) */
+.activity-list { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+.trade-card { background: var(--card); border-radius: 16px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+  border: none; color: var(--text); font: inherit; }
+.trade-card .trade-main { flex: 1; min-width: 0; }
+.trade-card .trade-title { font-weight: 600; font-size: 15px; }
+.trade-card .trade-sub { color: var(--secondary); font-size: 13px; margin-top: 2px; }
+.trade-card .trade-right { text-align: right; font-variant-numeric: tabular-nums; }
+.trade-card .trade-value { font-weight: 600; }
+.trade-card .trade-pct { font-size: 13px; color: var(--secondary); }
+.pill { display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px; margin-top: 4px;
+  font-family: ui-monospace, -apple-system, monospace; }
+.pill.bought { background: rgba(10,132,255,0.2); color: var(--blue); }
+.pill.sold { background: rgba(0,211,90,0.2); color: var(--green); }
+.pill.stopped { background: rgba(255,69,58,0.2); color: var(--red); }
+.pill.rejected { background: rgba(255,159,10,0.2); color: var(--orange); }
+.pill.verified { background: rgba(0,211,90,0.2); color: var(--green); }
+.pill.unverified { background: rgba(255,69,58,0.2); color: var(--red); }
+.pill.open { background: rgba(100,210,255,0.2); color: var(--cyan); }
+.empty-state { color: var(--tertiary); text-align: center; padding: 24px 0;
+  font-size: 14px; }
+
+/* account */
+.row { display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--sep); }
+.row:last-child { border-bottom: none; }
+.row .value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.wide-btn { width: 100%; min-height: 44px; border: none; border-radius: 12px;
+  background: var(--card2); color: var(--text); font-size: 15px; font-weight: 600;
+  margin: 6px 0; }
+.wide-btn:disabled { color: var(--tertiary); }
+.hint { color: var(--tertiary); font-size: 12px; margin-top: 6px; }
+.settings-list { font-size: 13px; color: var(--secondary); }
+.settings-list .row span:first-child { font-family: ui-monospace, monospace; }
